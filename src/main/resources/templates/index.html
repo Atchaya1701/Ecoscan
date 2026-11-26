@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoScan - Environmental Protection</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>🌱 EcoScan</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#report">Report Problem</a>
+        <a href="/admin">Admin</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Protect Our Environment with EcoScan</h2>
+    <p>Report environmental problems and help build a cleaner, greener future.</p>
+    <a href="#report" class="btn">Report an Issue</a>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <h3>📍 Location Reporting</h3>
+        <p>Report environmental issues with their location.</p>
+    </div>
+    <div class="feature">
+        <h3>⚠️ Severity Tracking</h3>
+        <p>Identify the seriousness of environmental threats.</p>
+    </div>
+    <div class="feature">
+        <h3>🌍 Environmental Action</h3>
+        <p>Help administrators track and resolve reported issues.</p>
+    </div>
+</section>
+
+<section class="report-section" id="report">
+    <h2>Submit an Environmental Report</h2>
+
+    <p th:if="${param.success}" class="success">
+        Report submitted successfully!
+    </p>
+
+    <form action="/reports" method="post">
+        <label>Your Name</label>
+        <input type="text" name="reporterName" placeholder="Enter your name" required>
+
+        <label>Environmental Issue</label>
+        <select name="category" required>
+            <option value="">Select an issue</option>
+            <option>Air Pollution</option>
+            <option>Water Pollution</option>
+            <option>Plastic Waste</option>
+            <option>Deforestation</option>
+            <option>Soil Pollution</option>
+            <option>Other</option>
+        </select>
+
+        <label>Severity</label>
+        <select name="severity" required>
+            <option value="">Select severity</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Critical</option>
+        </select>
+
+        <label>Location</label>
+        <input type="text" name="location" placeholder="Enter location" required>
+
+        <label>Description</label>
+        <textarea name="description" placeholder="Describe the environmental problem" required></textarea>
+
+        <button type="submit">Submit Report</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 EcoScan | Protect Earth, Protect Life 🌍</p>
+</footer>
+
+</body>
+</html>
+<nav>
+    <a href="/">Home</a>
+    <a href="/admin">Admin Dashboard</a>
+    <a href="/team?team=Team%20Alpha">
+        Team Workspace
+    </a>
+</nav>

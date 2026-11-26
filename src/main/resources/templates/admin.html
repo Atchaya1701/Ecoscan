@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoScan Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>🌱 EcoScan Admin</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/admin">Dashboard</a>
+    </nav>
+</header>
+
+<section class="report-section">
+    <h2>Environmental Issue Management</h2>
+
+    <p th:if="${#lists.isEmpty(reports)}">
+        No environmental reports available.
+    </p>
+
+    <div th:each="report : ${reports}"
+         style="border:1px solid #ccc; padding:20px; margin:15px 0; border-radius:10px;">
+
+        <h3 th:text="${report.category}"></h3>
+
+        <p><b>Report ID:</b>
+            <span th:text="${report.id}"></span>
+        </p>
+
+        <p><b>Reporter:</b>
+            <span th:text="${report.reporterName}"></span>
+        </p>
+
+        <p><b>Severity:</b>
+            <span th:text="${report.severity}"></span>
+        </p>
+
+        <p><b>Location:</b>
+            <span th:text="${report.location}"></span>
+        </p>
+
+        <p><b>Description:</b>
+            <span th:text="${report.description}"></span>
+        </p>
+
+        <p><b>Status:</b>
+            <span th:text="${report.status}"></span>
+        </p>
+
+        <p><b>Assigned Team:</b>
+            <span th:text="${report.assignedTeam != null ? report.assignedTeam : 'Not Assigned'}"></span>
+        </p>
+
+        <form th:if="${report.status == 'Pending'}"
+              action="/admin/assign" method="post">
+
+            <input type="hidden" name="id" th:value="${report.id}">
+
+            <label>Select Cleaning Team</label>
+
+            <select name="assignedTeam" required>
+                <option value="">Choose a team</option>
+                <option value="Team Alpha">Team Alpha</option>
+                <option value="Team Beta">Team Beta</option>
+                <option value="Team Gamma">Team Gamma</option>
+            </select>
+
+            <button type="submit">Assign Cleaning Team</button>
+        </form>
+
+    </div>
+</section>
+
+<footer>
+    <p>EcoScan | Environmental Management System 🌍</p>
+</footer>
+
+</body>
+</html>
